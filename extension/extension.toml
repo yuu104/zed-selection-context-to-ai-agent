@@ -1,0 +1,50 @@
+id = "selection-context-to-ai-agent"
+name = "Selection Context to AI Agent"
+version = "0.1.0"
+schema_version = 1
+authors = ["Yusei Toyoshima"]
+description = "Send the current selection to Claude Code / Codex"
+
+# Zed's extension API has no way to read the selection, so we register a
+# language server and take the range from textDocument/codeAction.
+[language_servers.selection-bridge]
+name = "Selection Bridge"
+languages = [
+    "Plain Text",
+    "Markdown",
+    "Rust",
+    "TypeScript",
+    "TSX",
+    "JavaScript",
+    "JSON",
+    "JSONC",
+    "TOML",
+    "YAML",
+    "Python",
+    "Go",
+    "Ruby",
+    "PHP",
+    "Java",
+    "Kotlin",
+    "Swift",
+    "C",
+    "C++",
+    "C#",
+    "Elixir",
+    "Lua",
+    "Dart",
+    "Zig",
+    "Scala",
+    "Haskell",
+    "SQL",
+    "HTML",
+    "CSS",
+    "SCSS",
+    "Vue",
+    "Svelte",
+    "Shell Script",
+    "Dockerfile",
+    "Terraform",
+    "Proto",
+    "GraphQL",
+]

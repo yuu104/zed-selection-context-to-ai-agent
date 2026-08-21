@@ -1,0 +1,7 @@
+target/
+
+# Built by Zed when you install the dev extension.
+extension/extension.wasm
+
+# Per-developer local settings.
+.claude/settings.local.json
