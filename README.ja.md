@@ -94,7 +94,7 @@ Claude Code に届くものは 2 つあり、役割が違う。
 
 ### Codex 対応を切る
 
-Codex のソケットはパスが 1 つに固定されていて、
+Codex のソケットは持ち主が 1 人だけで、
 **それを持つ者が他のエディタ分も含めて振り分ける。**
 その役を引き受けさせたくない場合はこう書く。
 
@@ -120,6 +120,7 @@ Zed の `dev: open language server logs` → **Selection Bridge** に動作が�
 | `cmd+.` に **Send to Claude Code** が出ない | Zed がバイナリを見つけられていない。上記の `binary.path` を書く |
 | `claude` が `Failed to connect to Zed.` | 古いロックファイルが残っている、または橋渡しが起動していない。ログを見る |
 | Codex が `no-client-found` を返す | ソケットの持ち主に、そのワークスペースを担当するクライアントが居ない。Zed が開いているのと同じディレクトリで `codex` を起動する |
+| ログに `[codex] skipping ... bytes` が出る | `CODEX_HOME` が深すぎて Unix ソケットのパス長を超えている。代わりに `{一時ディレクトリ}/codex-ipc/` で待ち受ける。Codex 側も同じ `TMPDIR` で動いていれば見つけられる |
 | Zed に Codex スレッドが開いてしまう | それは Zed 標準の `cmd+>`（`agent::AddSelectionToThread`）。`cmd+.` の隣にある。邪魔なら `keymap.json` で解除する |
 
 ## 注意

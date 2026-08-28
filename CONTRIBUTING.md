@@ -120,7 +120,7 @@ Codex works the other way round, so the same approach does not apply twice.
 
 | | Claude Code | Codex |
 |---|---|---|
-| Transport | TCP WebSocket, port in a lock file | Unix socket at a fixed path |
+| Transport | TCP WebSocket, port in a lock file | Unix socket, one of two paths |
 | Framing | JSON-RPC / MCP | little-endian u32 length, then JSON |
 | Direction | the IDE **pushes** | the CLI **pulls**, per message |
 | Auth | mandatory token | none; file permissions only |
@@ -130,6 +130,13 @@ The socket lives at `$CODEX_HOME/ipc/ipc.sock` (`~/.codex/ipc/ipc.sock`) and it
 is a **router**: clients register, and when a request arrives the router asks
 each of them "can you serve this?" and forwards it to the first one that says
 yes.
+
+That path is not always usable. A Unix socket path has to fit in `sun_path` —
+104 bytes on macOS, NUL included — and a `CODEX_HOME` such as the per-account
+one Orca hands out under `~/Library/Application Support` blows past it. Codex
+then falls back to `{temp dir}/codex-ipc/ipc-{uid}.sock`, so we try the same
+two paths in the same order. Binding only the first one leaves Codex talking to
+an address nobody is listening on.
 
 The Codex CLI can only be a client — it has no routing code — so if nothing owns
 the socket, `/ide` has nobody to talk to at all. We therefore do both:

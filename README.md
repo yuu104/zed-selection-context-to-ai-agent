@@ -94,7 +94,7 @@ Useful while developing:
 
 ### Turn off Codex support
 
-Codex's socket lives at one fixed path, and whoever holds it routes traffic for
+Codex's socket has a single owner, and whoever holds it routes traffic for
 every other editor on it. If you would rather we stayed out of that:
 
 ```json
@@ -119,6 +119,7 @@ bridge is doing. Common causes:
 | No **Send to Claude Code** in the `cmd+.` menu | Zed cannot find the binary — set `binary.path` as above |
 | `Failed to connect to Zed.` from `claude` | A stale lock file, or the bridge is not running. Check the log |
 | Codex says `no-client-found` | Whoever owns the socket has no client for this workspace root. Make sure `codex` was started in the same directory Zed has open |
+| The log says `[codex] skipping ... bytes` | Your `CODEX_HOME` is too deep for a Unix socket path, so we serve from `{temp dir}/codex-ipc/` instead. Codex looks there too, as long as it runs with the same `TMPDIR` |
 | A Codex thread opens in Zed instead | That is Zed's own `cmd+>` (`agent::AddSelectionToThread`), right next to `cmd+.`. Rebind it in `keymap.json` if it gets in the way |
 
 ## Caveats
